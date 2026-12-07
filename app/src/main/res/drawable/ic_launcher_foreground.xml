@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Photo frame -->
+    <path
+        android:fillColor="#E8EAF6"
+        android:pathData="M28,32c-3.3,0 -6,2.7 -6,6v32c0,3.3 2.7,6 6,6h32c3.3,0 6,-2.7 6,-6V38c0,-3.3 -2.7,-6 -6,-6H28zM30,66l10,-13l7,9l6,-7l7,11H30z" />
+    <!-- Magnifying glass badge -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M65,49c-8.8,0 -16,7.2 -16,16s7.2,16 16,16c3.5,0 6.8,-1.1 9.4,-3.1l9.2,9.2l4.2,-4.2l-9.2,-9.2c1.9,-2.7 3.1,-5.9 3.1,-9.4C81,56.2 73.8,49 65,49zM65,75c-5.5,0 -10,-4.5 -10,-10s4.5,-10 10,-10s10,4.5 10,10S70.5,75 65,75z" />
+</vector>
