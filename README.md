@@ -2,6 +2,8 @@
 
 **Offline OCR & content search inside the native Android System Photo Picker** — built with Jetpack Compose (Material 3), ML Kit Text Recognition & Image Labeling, SQLite FTS4, WorkManager, and Android's `CloudMediaProvider` API.
 
+> **Looking for full natural-language visual search (MobileCLIP-S0)?** Try the companion app **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`), which embeds photos and free-form text queries locally with MobileCLIP-S0 ONNX + OCR. Both apps use separate package names and icons and can be installed side by side.
+
 ---
 
 ## Why I Built This
@@ -102,6 +104,12 @@ Then run:
 - **Storage & Search:** Android SQLite + FTS4 (`unicode61` tokenizer)
 - **Background Work:** AndroidX WorkManager (`ContentUriTrigger` + Foreground Service)
 - **System Integration:** `android.provider.CloudMediaProvider`
+
+## Companion Semantic Version
+
+If you want to search using free-form natural-language descriptions (beyond ML Kit's fixed label set), check out the companion repo **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`), powered by **MobileCLIP-S0 ONNX + ML Kit OCR** (~280 MB universal APK vs ~129 MB for this lighter ML Kit version).
+
+---
 
 ## License
 [MIT](LICENSE)
