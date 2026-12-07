@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Picker Search — OCR &amp; Object Search for Android Photo Picker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="container">
+    <nav class="topbar">
+      <a class="brand-mini" href="#">
+        <span class="brand-dot"></span>
+        Offline Picker Search
+      </a>
+      <div class="nav-links">
+        <a class="nav-pill" href="#screenshots">Screenshots</a>
+        <a class="nav-pill" href="#metrics">Coverage &amp; Graphs</a>
+        <a class="nav-pill" href="#architecture">Architecture</a>
+        <a class="nav-pill" href="#setup">ADB Setup</a>
+        <a class="nav-pill" href="https://xiaon67.github.io/semantic-picker-search/">Semantic CLIP App &rarr;</a>
+      </div>
+    </nav>
+
+    <section class="profile-card">
+      <div class="hero-grid">
+        <div class="avatar-frame" aria-hidden="true">
+          <svg viewBox="0 0 108 108" width="94" height="94">
+            <rect x="20" y="22" width="60" height="45" rx="9" fill="#e0f2fe"/>
+            <path d="M27 59 L42 40 L54 53 L64 43 L73 59 Z" fill="#1d4ed8"/>
+            <circle cx="68" cy="68" r="16" fill="#091326" stroke="#22d3ee" stroke-width="5.5"/>
+            <path d="M80 80 L91 91" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="status-badge">
+            <span>&#9679;</span> Fast &amp; Lightweight &bull; Android 13–16 CloudMediaProvider
+          </div>
+          <h1>Offline Picker Search</h1>
+          <p class="tagline">
+            Fast on-device OCR &amp; object-tag search directly inside Android&rsquo;s native System Photo Picker across every app &mdash; with zero cloud uploads and a compact 128.6 MiB universal footprint.
+          </p>
+
+          <div class="tag-row">
+            <span class="chip">ML Kit OCR 16.0.1</span>
+            <span class="chip cyan">ML Kit Labels (400+)</span>
+            <span class="chip">SQLite WAL + FTS4</span>
+            <span class="chip">4x Parallel Pool</span>
+            <span class="chip">128.6 MiB APK</span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/Xiaon67/offline-picker-search/releases/download/v1.0.0/OfflinePickerSearch-v1.0.0-universal.apk">
+              Download APK (128.6 MiB)
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/Xiaon67/offline-picker-search">
+              View GitHub Source
+            </a>
+            <a class="btn btn-semantic" href="https://xiaon67.github.io/semantic-picker-search/">
+              Try Semantic CLIP Version &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2 class="section-title"><span class="accent-bar"></span>Measured Gallery Coverage &amp; Graphs</h2>
+      <p class="section-sub">Real local index coverage captured on a 13,220-photo Android 16 library.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">13,220</div>
+          <div class="stat-label">Total photos indexed completely offline on device</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">97.2%</div>
+          <div class="stat-label">Photos tagged with ML Kit scene &amp; object labels (12,844)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">65.9%</div>
+          <div class="stat-label">Photos containing searchable OCR text (8,707)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">128.6 MiB</div>
+          <div class="stat-label">54% smaller universal APK than the MobileCLIP-S0 build</div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="bars-two-col">
+          <div>
+            <h3 style="margin-top:0">Measured Index Yield (13,220 Photos)</h3>
+            <div class="bar-item">
+              <div class="bar-head"><span>Indexed Photos (13,220 / 13,220)</span><span>100.0%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Scene &amp; Object Tagged (12,844 / 13,220)</span><span>97.2%</span></div>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:97.2%"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Photos with Extracted Text (8,707 / 13,220)</span><span>65.9%</span></div>
+              <div class="bar-track"><div class="bar-fill indigo" style="width:65.9%"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-top:0">Companion Build Comparison</h3>
+            <div class="bar-item">
+              <div class="bar-head"><span>Offline Picker Search (ML Kit OCR + Labels)</span><span>128.6 MiB</span></div>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:45.8%"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-head"><span>Semantic Picker Search (MobileCLIP-S0 + OCR)</span><span>280.5 MiB</span></div>
+              <div class="bar-track"><div class="bar-fill emerald" style="width:100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <img class="svg-frame" src="assets/library-stats-chart.svg" alt="Offline Picker Search Coverage and APK Comparison Chart" />
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2 class="section-title"><span class="accent-bar"></span>Pipeline Architecture</h2>
+      <p class="section-sub">4x parallel indexing + SQLite FTS4 prefix &amp; substring search hooked directly into Android&rsquo;s Photo Picker.</p>
+      <div class="glass-panel">
+        <img class="svg-frame" src="assets/architecture-flow.svg" alt="Offline Picker Search Architecture Flow" />
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2 class="section-title"><span class="accent-bar"></span>Verified Phone Screenshots</h2>
+      <p class="section-sub">Click any screenshot to enlarge.</p>
+      <div class="gallery-grid">
+        <figure class="phone-card" data-full="assets/screen-dashboard.png">
+          <img src="assets/screen-dashboard.png" alt="Offline Picker Search Index Dashboard" />
+          <figcaption>13,220 Photos Indexed &bull; Auto-Index Active</figcaption>
+        </figure>
+        <figure class="phone-card" data-full="assets/screen-cloud-settings.png">
+          <img src="assets/screen-cloud-settings.png" alt="Android Cloud Media Settings" />
+          <figcaption>Cloud Media Provider Switcher in Android Settings</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2 class="section-title"><span class="accent-bar"></span>Setup &amp; Notes</h2>
+      <details class="lore-card" open>
+        <summary>1. One-Time ADB Allowlist Command</summary>
+        <div class="lore-body">
+          <p>Allowlist Offline Picker Search (and optionally the companion Semantic Picker Search) in Android&rsquo;s MediaProvider config:</p>
+          <div class="code-wrap">
+            <button class="copy-btn" data-copy="adb shell device_config put mediaprovider cloud_media_feature_enabled true&#10;adb shell device_config put mediaprovider allowed_cloud_providers com.khronos.pickersearch,com.khronos.semanticpickersearch,com.google.android.apps.photos">Copy</button>
+<pre>adb shell device_config put mediaprovider cloud_media_feature_enabled true
+adb shell device_config put mediaprovider allowed_cloud_providers com.khronos.pickersearch,com.khronos.semanticpickersearch,com.google.android.apps.photos</pre>
+          </div>
+        </div>
+      </details>
+
+      <details class="lore-card">
+        <summary>2. Want Full Natural-Language MobileCLIP-S0 Visual Search?</summary>
+        <div class="lore-body">
+          <p>Visit the companion app <a style="color:#a7f3d0" href="https://xiaon67.github.io/semantic-picker-search/">Semantic Picker Search</a> (<code>com.khronos.semanticpickersearch</code>) if you want free-form natural-language MobileCLIP-S0 embeddings alongside OCR. Both apps install cleanly side by side.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      Built by <a href="https://github.com/Xiaon67">Xiaon67</a> &bull;
+      <a href="https://github.com/Xiaon67/offline-picker-search">Offline Picker Search Repo</a> &bull;
+      <a href="https://github.com/Xiaon67/semantic-picker-search">Semantic Picker Search Repo</a> &bull;
+      MIT License
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" alt="Screenshot Preview" />
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard.writeText(btn.dataset.copy);
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    });
+
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.phone-card').forEach(card => {
+      card.addEventListener('click', () => {
+        boxImg.src = card.dataset.full;
+        box.classList.add('open');
+      });
+    });
+    box.addEventListener('click', () => box.classList.remove('open'));
+  </script>
+</body>
+</html>

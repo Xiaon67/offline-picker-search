@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" role="img" aria-label="Measured Indexing Coverage and Comparison">
+  <defs>
+    <linearGradient id="offStatsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="offBarBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="offBarCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="offBarIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="offBarEmerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="410" rx="24" fill="url(#offStatsBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="44" y="46" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">MEASURED GALLERY COVERAGE &amp; FOOTPRINT</text>
+  <text x="44" y="70" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="500" fill="#94a3b8">Observed results from a real 13,220-photo library indexed locally on Android 16.</text>
+
+  <!-- Left panel: Library stats -->
+  <g transform="translate(44, 96)">
+    <rect width="550" height="278" rx="18" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="36" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#e2e8f0">On-Device Index Yield (13,220 Photos)</text>
+
+    <text x="24" y="80" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Indexed Photos (13,220 / 13,220)</text>
+    <text x="526" y="80" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#60a5fa">100.0%</text>
+    <rect x="24" y="92" width="502" height="18" rx="9" fill="#1e293b"/>
+    <rect x="24" y="92" width="502" height="18" rx="9" fill="url(#offBarBlue)"/>
+
+    <text x="24" y="144" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Scene &amp; Object Tagged (12,844 / 13,220)</text>
+    <text x="526" y="144" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#22d3ee">97.2%</text>
+    <rect x="24" y="156" width="502" height="18" rx="9" fill="#1e293b"/>
+    <rect x="24" y="156" width="488" height="18" rx="9" fill="url(#offBarCyan)"/>
+
+    <text x="24" y="208" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Photos with OCR Text (8,707 / 13,220)</text>
+    <text x="526" y="208" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#818cf8">65.9%</text>
+    <rect x="24" y="220" width="502" height="18" rx="9" fill="#1e293b"/>
+    <rect x="24" y="220" width="331" height="18" rx="9" fill="url(#offBarIndigo)"/>
+  </g>
+
+  <!-- Right panel: Companion Comparison -->
+  <g transform="translate(616, 96)">
+    <rect width="540" height="278" rx="18" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+    <text x="24" y="36" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#e2e8f0">Universal APK Size vs Companion Semantic App</text>
+
+    <text x="24" y="84" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#67e8f9">Offline Picker Search (ML Kit OCR + 400+ Labels)</text>
+    <text x="516" y="84" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#ecfeff">128.6 MiB</text>
+    <rect x="24" y="96" width="492" height="18" rx="9" fill="#1e293b"/>
+    <rect x="24" y="96" width="225" height="18" rx="9" fill="url(#offBarBlue)"/>
+
+    <text x="24" y="152" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#6ee7b7">Semantic Picker Search (MobileCLIP-S0 + OCR)</text>
+    <text x="516" y="152" text-anchor="end" font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#ecfdf5">280.5 MiB</text>
+    <rect x="24" y="164" width="492" height="18" rx="9" fill="#1e293b"/>
+    <rect x="24" y="164" width="492" height="18" rx="9" fill="url(#offBarEmerald)"/>
+
+    <rect x="24" y="206" width="492" height="50" rx="12" fill="#131f3a" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="40" y="236" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#bfdbfe">Both apps install side by side (com.khronos.pickersearch &amp; .semanticpickersearch)</text>
+  </g>
+</svg>

@@ -1,8 +1,49 @@
-# Offline Picker Search
+<div align="center">
 
-**Offline OCR & content search inside the native Android System Photo Picker** — built with Jetpack Compose (Material 3), ML Kit Text Recognition & Image Labeling, SQLite FTS4, WorkManager, and Android's `CloudMediaProvider` API.
+<img src="docs/assets/hero-banner.svg" alt="Offline Picker Search Hero Banner" width="100%"/>
 
-> **Looking for full natural-language visual search (MobileCLIP-S0)?** Try the companion app **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`), which embeds photos and free-form text queries locally with MobileCLIP-S0 ONNX + OCR. Both apps use separate package names and icons and can be installed side by side.
+<br/><br/>
+
+[![Showcase Site](https://img.shields.io/badge/Live_Showcase-Custom_CSS_Page-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://xiaon67.github.io/offline-picker-search/)
+[![Download Universal APK](https://img.shields.io/badge/Download_APK-v1.0.0_(128.6_MiB)-0891b2?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Xiaon67/offline-picker-search/releases/latest)
+[![Semantic Upgrade](https://img.shields.io/badge/Semantic_CLIP_App-MobileCLIP--S0-10b981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Xiaon67/semantic-picker-search)
+[![License: MIT](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge)](LICENSE)
+
+<br/>
+
+**Lightweight 100% offline OCR & object-tag search inside the native Android System Photo Picker** — *54% smaller than MobileCLIP-S0, powered by ML Kit + SQLite FTS4 + Jetpack Compose Material 3.*
+
+> **Want free-form natural-language visual search (MobileCLIP-S0)?** Check out the companion app **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`). Both apps install cleanly side by side.
+
+</div>
+
+---
+
+## Live Screenshots
+
+<div align="center">
+
+| Index Dashboard (`13,220` Photos) | Android Cloud Media Settings |
+| :---: | :---: |
+| <img src="docs/assets/screen-dashboard.png" width="270" alt="Offline Picker Search Dashboard"/> | <img src="docs/assets/screen-cloud-settings.png" width="270" alt="Android Cloud Media Settings"/> |
+
+</div>
+
+---
+
+## Measured Coverage & Footprint
+
+<div align="center">
+  <img src="docs/assets/library-stats-chart.svg" alt="Offline Picker Search Library Stats Chart" width="100%"/>
+</div>
+
+---
+
+## Architecture
+
+<div align="center">
+  <img src="docs/assets/architecture-flow.svg" alt="Offline Picker Search Architecture Flow" width="100%"/>
+</div>
 
 ---
 
@@ -11,105 +52,65 @@
 On several Android 13–16 devices (including Xiaomi HyperOS), the modern Android Photo Picker (`com.google.android.photopicker`) has two frustrating gaps:
 
 1. **Photo Picker Settings crash & missing search:** Many OEM builds ship with `mediaprovider/allowed_cloud_providers` set to empty (`""`). `MediaProviderGoogle` then disables `PhotoPickerSettingsActivity` while `com.google.android.photopicker` still shows **⋮ → Settings**, crashing with `ActivityNotFoundException` (`android.provider.action.PICK_IMAGES_SETTINGS`).
-2. **No offline search in the System Photo Picker:** On-device local search (`DefaultSearchMediaService`) requires an OEM-overlaid `config_default_search_media_service_package` (and in `MediaProviderGoogle` is gated to `SDK_INT >= 37`), while Google Photos' `CloudMediaProvider` often reports `isSearchEnabled=false` depending on server-side flags — and requires relying on cloud-backed-up media.
+2. **No offline search in the System Photo Picker:** On-device local search (`DefaultSearchMediaService`) requires an OEM-overlaid `config_default_search_media_service_package` (and in `MediaProviderGoogle` is gated to `SDK_INT >= 37`), while Google Photos relies on cloud backups and server-side flags.
 
-While inspecting `MediaProviderGoogle`'s `SearchResultsDatabaseUtil` and `SearchLocalMediaSubQuery`, I realized a user-installed app can implement `android.content.action.CLOUD_MEDIA_PROVIDER` completely offline:
+Implementing `android.content.action.CLOUD_MEDIA_PROVIDER` completely offline solves both:
 - Advertise `Capabilities.setSearchEnabled(true)` so the **Search** bar appears directly inside the native Android System Photo Picker across all apps (X, WhatsApp, Chrome, etc.).
 - Return an empty cursor in `onQueryMedia()` so it **never duplicates** your local photos in the main gallery grid.
-- Index local images completely on-device using OCR + object/scene labeling into SQLite FTS4.
-- Return matching `MEDIA_STORE_URI` rows in `onSearchMedia()`, which `MediaProvider` joins directly back to your on-device `MediaStore` photos.
-
-Nothing leaves your phone, and you get fast text + object search inside the system picker of every app.
+- Index local images completely on-device using **ML Kit OCR** + **ML Kit Image Labeling** into SQLite FTS4.
+- Return matching `MEDIA_STORE_URI` rows in `onSearchMedia()`, joining directly back to your local `MediaStore` photos.
 
 ---
 
 ## Features
 
-- **Native System Photo Picker Integration:** Search inside the standard Android Photo Picker across any app that opens it.
-- **100% Offline OCR & Content Tagging:**
-  - **ML Kit Text Recognition** extracts text from screenshots, documents, notes, receipts, and signs.
-  - **ML Kit Image Labeling** tags objects, scenes, and concepts.
-- **Fast & Efficient Indexing:**
-  - 4x parallel worker pool (`MediaIndexer`).
-  - Hardware-subsampled upright thumbnails via `ContentResolver.loadThumbnail()` with fallback scaled decoding (`<= 960px`).
-  - Batched compiled SQLite statements + **FTS4** full-text search + live speed/ETA reporting.
-- **Auto-Index New Images:** Optional background toggle using `WorkManager` `ContentUriTrigger` on `MediaStore.Images.Media.EXTERNAL_CONTENT_URI` plus a 6-hour periodic fallback and app-resume incremental sync.
-- **Jetpack Compose Material 3 UI:** Dynamic color theming, instant in-app search preview, filter chips (`All`, `Text (OCR)`, `Objects & Scenes`), popular tag chips, and a detail bottom sheet with copyable OCR text.
+- **Native System Photo Picker Integration:** Works across any app invoking the Android Photo Picker.
+- **100% Offline OCR & Content Tagging:** ML Kit Text Recognition (`16.0.1`) + Image Labeling (`17.0.9`).
+- **Fast 4x Worker Indexing:** Hardware-subsampled upright thumbnails via `ContentResolver.loadThumbnail()` with EXIF fallback and batched SQLite FTS4 writes.
+- **Auto-Index New Images:** Background `WorkManager` `ContentUriTrigger` on `MediaStore.Images.Media.EXTERNAL_CONTENT_URI` + 6-hour periodic fallback + resume sync.
+- **Jetpack Compose Material 3 UI:** Dynamic theming, instant in-app search preview, filter chips (`All`, `Text (OCR)`, `Objects & Scenes`), popular tag chips, and copyable OCR sheet.
 
 ---
 
 ## How to Use It
 
-### 1. Install & Index
-1. Download the universal APK from the [Releases](../../releases) page and install it on an **Android 13+ (API 33+)** device.
-2. Open **Offline Picker Search** and tap **Grant Photo Access** (and allow notifications if you want background indexing progress).
-3. Tap **Start Index** to scan your existing photos (newest images and screenshots are indexed first).
-4. *(Optional)* Toggle **Auto-index new images** ON so newly saved photos and screenshots are indexed automatically in the background.
-
-### 2. Enable in the System Photo Picker (One-Time ADB Setup)
-Android's `MediaProvider` only shows `CloudMediaProvider` apps that are present in `mediaprovider/allowed_cloud_providers`. Connect your phone via USB Debugging and run:
-
-```bash
-# Allowlist Offline Picker Search (keep com.google.android.apps.photos if you also want Google Photos available)
-adb shell device_config put mediaprovider cloud_media_feature_enabled true
-adb shell device_config put mediaprovider allowed_cloud_providers com.khronos.pickersearch,com.google.android.apps.photos
-```
-
-*(If your device's GMS/Phenotype background sync resets `device_config` flags, you can also lock test/user overrides with `adb shell cmd device_config set_sync_disabled_for_tests persistent`.)*
-
-### 3. Select the Provider & Search
-1. Tap **Open Cloud Media Settings** inside **Offline Picker Search** (or open any app's Photo Picker and tap **⋮ → Settings**).
-2. Select **Offline Picker Search**.
-3. Reopen the System Photo Picker in any app — the **Search** bar will appear at the top. Search by words inside screenshots/documents, detected objects/scenes, folder names, or filenames.
+1. **Install & Index:** Download `OfflinePickerSearch-v1.0.0-universal.apk` from [Releases](../../releases), grant Photo Access, and tap **Start Index**.
+2. **One-Time ADB Setup:** Allowlist the provider in `MediaProvider`:
+   ```bash
+   adb shell device_config put mediaprovider cloud_media_feature_enabled true
+   adb shell device_config put mediaprovider allowed_cloud_providers com.khronos.pickersearch,com.khronos.semanticpickersearch,com.google.android.apps.photos
+   ```
+   *(If GMS background sync resets `device_config` flags, lock overrides with `adb shell cmd device_config set_sync_disabled_for_tests persistent`.)*
+3. **Select Provider & Search:** Tap **Open Cloud Media Settings** inside the app (or **⋮ → Settings** in the Photo Picker), pick **Offline Picker Search**, and search inside any app's System Photo Picker.
 
 ---
 
-## Trade-offs & Notes
-
-- **One active Cloud Media app at a time:** Android's Photo Picker settings allow one selected `CloudMediaProvider` at a time. While **Offline Picker Search** is active, all on-device photos remain visible and searchable, while cloud-only (not downloaded) Google Photos items won't appear until you switch back to Google Photos in Settings.
-- **Initial scan time:** First-time indexing scans all device images locally; new images added afterward are indexed incrementally in seconds.
-
----
-
-## Build from Source
+<details>
+<summary><strong>Build from Source &amp; Tech Stack</strong></summary>
 
 ### Prerequisites
 - JDK 17
-- Android SDK (compileSdk 36, minSdk 33)
+- Android SDK (`compileSdk 36`, `minSdk 33`)
 
-### Build Universal APK
 ```bash
 git clone https://github.com/Xiaon67/offline-picker-search.git
 cd offline-picker-search
 ./gradlew assembleDebug
 ```
 
-To build a signed release APK, create `keystore.properties` in the project root:
-```properties
-storeFile=path/to/your-release.jks
-storePassword=your-store-password
-keyAlias=your-key-alias
-keyPassword=your-key-password
-```
-Then run:
-```bash
-./gradlew assembleRelease
-```
+To build a signed release APK, create `keystore.properties` in the project root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) and run `./gradlew assembleRelease`.
 
----
-
-## Tech Stack
+### Tech Stack
 - **UI:** Kotlin, Jetpack Compose, Material 3, Coil
 - **ML / Indexing:** Google ML Kit Text Recognition (`16.0.1`) & Image Labeling (`17.0.9`)
 - **Storage & Search:** Android SQLite + FTS4 (`unicode61` tokenizer)
 - **Background Work:** AndroidX WorkManager (`ContentUriTrigger` + Foreground Service)
 - **System Integration:** `android.provider.CloudMediaProvider`
 
+</details>
+
 ## Companion Semantic Version
-
-If you want to search using free-form natural-language descriptions (beyond ML Kit's fixed label set), check out the companion repo **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`), powered by **MobileCLIP-S0 ONNX + ML Kit OCR** (~280 MB universal APK vs ~129 MB for this lighter ML Kit version).
-
----
+If you want free-form natural-language visual search beyond fixed object tags, check out **[Semantic Picker Search](https://github.com/Xiaon67/semantic-picker-search)** (`com.khronos.semanticpickersearch`), powered by **MobileCLIP-S0 ONNX + ML Kit OCR** (`280.5 MiB` universal APK vs `128.6 MiB` for this lighter ML Kit version).
 
 ## License
 [MIT](LICENSE)

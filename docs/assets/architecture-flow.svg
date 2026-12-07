@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Offline Picker Search Architecture Flow">
+  <defs>
+    <linearGradient id="offArchBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#offArchBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="44" y="48" font-family="Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">ON-DEVICE OCR &amp; LABEL PIPELINE</text>
+  <text x="44" y="74" font-family="Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#94a3b8">4x parallel worker pool extracts text and scene labels into SQLite FTS4, serving System Photo Picker queries without duplicating local photos.</text>
+
+  <g transform="translate(44, 114)">
+    <rect width="208" height="246" rx="18" fill="#10182b" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="20" y="36" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#60a5fa">1. LOCAL GALLERY</text>
+    <text x="20" y="64" font-family="Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#f1f5f9">MediaStore</text>
+    <text x="20" y="92" font-family="Segoe UI, sans-serif" font-size="13" fill="#94a3b8">4x worker pool</text>
+    <text x="20" y="112" font-family="Segoe UI, sans-serif" font-size="13" fill="#94a3b8">loadThumbnail + EXIF</text>
+    <rect x="20" y="140" width="168" height="38" rx="10" fill="#132645" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="104" y="164" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#bfdbfe">ContentUriTrigger</text>
+    <rect x="20" y="188" width="168" height="38" rx="10" fill="#172033" stroke="#64748b" stroke-opacity="0.35"/>
+    <text x="104" y="212" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">6h Periodic Fallback</text>
+  </g>
+
+  <path d="M 252 188 L 318 156" stroke="#60a5fa" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 252 276 L 318 308" stroke="#22d3ee" stroke-width="2.2" fill="none" marker-end="url(#arrowCyan)"/>
+
+  <g transform="translate(324, 106)">
+    <rect width="264" height="118" rx="18" fill="#10203a" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#60a5fa">2A. TEXT RECOGNITION</text>
+    <text x="20" y="58" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#eff6ff">ML Kit Latin OCR</text>
+    <text x="20" y="84" font-family="Segoe UI, sans-serif" font-size="13" fill="#bfdbfe">Screenshots, notes, invoices,</text>
+    <text x="20" y="102" font-family="Segoe UI, sans-serif" font-size="13" fill="#93c5fd">signs &amp; documents offline</text>
+  </g>
+
+  <g transform="translate(324, 248)">
+    <rect width="264" height="118" rx="18" fill="#0d2331" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#22d3ee">2B. OBJECT &amp; SCENE</text>
+    <text x="20" y="58" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#ecfeff">ML Kit Image Labeling</text>
+    <text x="20" y="84" font-family="Segoe UI, sans-serif" font-size="13" fill="#a5f3fc">Tags subjects, scenes &amp; items</text>
+    <text x="20" y="102" font-family="Segoe UI, sans-serif" font-size="13" fill="#67e8f9">Fast inference, low APK size</text>
+  </g>
+
+  <path d="M 588 164 L 648 202" stroke="#60a5fa" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 588 308 L 648 270" stroke="#22d3ee" stroke-width="2.2" fill="none" marker-end="url(#arrowCyan)"/>
+
+  <g transform="translate(654, 114)">
+    <rect width="238" height="246" rx="18" fill="#111a2e" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <text x="20" y="36" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#818cf8">3. FULL-TEXT INDEX</text>
+    <text x="20" y="64" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#f8fafc">SQLite WAL + FTS4</text>
+    <text x="20" y="92" font-family="Segoe UI, sans-serif" font-size="13" fill="#cbd5e1">unicode61 prefix matching</text>
+    <text x="20" y="112" font-family="Segoe UI, sans-serif" font-size="13" fill="#cbd5e1">+ LIKE substring fallback</text>
+    <rect x="20" y="140" width="198" height="84" rx="12" fill="#192344" stroke="#818cf8" stroke-opacity="0.4"/>
+    <text x="32" y="166" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#e0e7ff">Indexed Columns</text>
+    <text x="32" y="188" font-family="Segoe UI, sans-serif" font-size="12" fill="#c7d2fe">ocr_text • labels • bucket</text>
+    <text x="32" y="208" font-family="Segoe UI, sans-serif" font-size="12" fill="#c7d2fe">display_name • timestamps</text>
+  </g>
+
+  <path d="M 892 238 L 950 238" stroke="#22d3ee" stroke-width="2.4" fill="none" marker-end="url(#arrowCyan)"/>
+
+  <g transform="translate(956, 114)">
+    <rect width="200" height="246" rx="18" fill="#101c30" stroke="#22d3ee" stroke-opacity="0.7" stroke-width="1.8"/>
+    <text x="18" y="36" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#22d3ee">4. SYSTEM PICKER</text>
+    <text x="18" y="64" font-family="Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#ffffff">CloudMediaProvider</text>
+    <text x="18" y="94" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#cbd5e1">onQueryMedia(): 0 rows</text>
+    <text x="18" y="114" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#67e8f9">(No duplicate grid items)</text>
+    <rect x="18" y="140" width="164" height="84" rx="12" fill="#0e2a38" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="30" y="166" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#ecfeff">onSearchMedia()</text>
+    <text x="30" y="188" font-family="Segoe UI, sans-serif" font-size="12" fill="#a5f3fc">Joins MEDIA_STORE_URI</text>
+    <text x="30" y="208" font-family="Segoe UI, sans-serif" font-size="12" fill="#a5f3fc">into System Photo Picker</text>
+  </g>
+</svg>
